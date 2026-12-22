@@ -1,0 +1,37 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 4.4.9.1-backpatch-00003
+baseline: v4.4.9+backpatch.baseline
+fixes:
+  - cve: CVE-2025-11965
+    upstream_fix_url: https://github.com/vert-x3/vertx-web/commit/284cf73f144b8c4c52c4b68e0d07e6221af23f6c
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-11965
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-vertx-web/commit/2588baf
+    basis: backport
+    artifacts:
+      - io.vertx:vertx-web
+    note: Carried from 4.4.9.1-backpatch-00001; ported onto 4.4.9; fixed at 4.4.9.1-backpatch-00001 (backpatch-vertx-web@2588baf).
+  - cve: CVE-2025-11966
+    upstream_fix_url: https://github.com/vert-x3/vertx-web/commit/f2dbc2a364e6dddcfe50f1dd66d27b8b3e715368
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-11966
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-vertx-web/compare/8de27d9~1...e12bb8c
+    basis: backport
+    artifacts:
+      - io.vertx:vertx-web
+    note: Carried from 4.4.9.1-backpatch-00002; ported onto 4.4.9; fixed at 4.4.9.1-backpatch-00002 (backpatch-vertx-web@8de27d9..e12bb8c).
+  - cve: CVE-2026-1002
+    upstream_fix_url: https://github.com/eclipse-vertx/vert.x/commit/d007e7b418543eb1567fe95cf20f5450a5c2d047
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-1002
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-vertx-core/commit/4eb3fc7
+    basis: backport
+    artifacts:
+      - io.vertx:vertx-core
+    note: New in this release; ported onto 4.4.9; fixed at 4.4.9.1-backpatch-00003 (backpatch-vertx-core@4eb3fc7).
+tests:
+  commit: 4eb3fc752d732a80533b8d3697f1691712baacb8
+  command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
+  report: vertx-core-4.4.9.1-backpatch-00003-tests.zip
+  report_sha256: 20c112d9d366d53a6bde4d38b3b351d3970afe0a7f0f2acd8e1f9ceb9206a34d
+  result: pass
+  note: "4857 tests at the patch commit, 18 of them skipped by the suite, 7 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: io.vertx.core.http.Http2Test#testRequestTimeoutCanceledWhenRequestHasAnOtherError (red at the baseline and at 00003 for the same cause: macOS AirPlay Receiver listens on localhost:5000, which the test expects to refuse the connection (evidence: evidence-00003-baseline/README.txt)); io.vertx.core.http.Http2Test#testListenDomainSocketAddress (red at the baseline and at 00003 for the same cause: domain socket path under the macOS temp dir exceeds the 104-byte sun_path limit: bind fails with File name too long (evidence: evidence-00003-baseline/README.txt)); io.vertx.core.spi.metrics.MetricsTest#testThreadPoolMetricsWithExecuteBlocking (red at the untouched baseline, even at 9 CPUs: its last assertEquals(numberOfIdleThreads, workerPoolSize) races the worker threads going idle after the completed-task count; upstream repairs that race by waiting for it (eclipse-vertx/vert.x 21cfc78bc, 4.x branch), not in 4.4 and not part of any CVE fix); io.vertx.core.http.Http1xTest#testRequestTimeoutCanceledWhenRequestHasAnOtherError (red at the baseline and at 00003 for the same cause: macOS AirPlay Receiver listens on localhost:5000, which the test expects to refuse the connection (evidence: evidence-00003-baseline/README.txt)); io.vertx.core.http.Http1xTest#testListenDomainSocketAddress (red at the baseline and at 00003 for the same cause: domain socket path under the macOS temp dir exceeds the 104-byte sun_path limit: bind fails with File name too long (evidence: evidence-00003-baseline/README.txt)); io.vertx.core.datagram.DatagramTest#testBroadcast (red at the baseline and at 00003 for the same cause: the send to the limited broadcast address 255.255.255.255 routes through the VPN tunnel utun4, which holds the machine's first default route and has no broadcast, so the send fails with Can't assign requested address (evidence: evidence-00003-baseline/README.txt)); io.vertx.core.net.NetTest#testListenDomainSocketAddress (red at the baseline and at 00003 for the same cause: domain socket path under the macOS temp dir exceeds the 104-byte sun_path limit: bind fails with File name too long (evidence: evidence-00003-baseline/README.txt))."
