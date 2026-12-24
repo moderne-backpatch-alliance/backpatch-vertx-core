@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 4.4.9.1-backpatch-00003
+release: 4.4.9.1-backpatch-00004
 baseline: v4.4.9+backpatch.baseline
 fixes:
   - cve: CVE-2025-11965
@@ -26,12 +26,20 @@ fixes:
     basis: backport
     artifacts:
       - io.vertx:vertx-core
-    note: New in this release; ported onto 4.4.9; fixed at 4.4.9.1-backpatch-00003 (backpatch-vertx-core@4eb3fc7).
+    note: Carried from 4.4.9.1-backpatch-00003; ported onto 4.4.9; fixed at 4.4.9.1-backpatch-00003 (backpatch-vertx-core@4eb3fc7).
+  - cve: CVE-2026-6860
+    upstream_fix_url: https://github.com/eclipse-vertx/vert.x/commit/a459d30df85b70e8f62e80b2d2aaac79ca767e63
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-6860
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-vertx-core/commit/5f2714c
+    basis: backport
+    artifacts:
+      - io.vertx:vertx-core
+    note: New in this release; ported onto 4.4.9; fixed at 4.4.9.1-backpatch-00004 (backpatch-vertx-core@5f2714c).
 tests:
-  commit: 4eb3fc752d732a80533b8d3697f1691712baacb8
+  commit: 5f2714cc110c2946a9b069ec59b94f945ee5a79a
   command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: vertx-core-4.4.9.1-backpatch-00003-tests.zip
-  report_sha256: 20c112d9d366d53a6bde4d38b3b351d3970afe0a7f0f2acd8e1f9ceb9206a34d
+  report: vertx-core-4.4.9.1-backpatch-00004-tests.zip
+  report_sha256: 1c732003d9251709d445cc073b5d7d9d38a47d1f5d38e1ab0aa2a3a79947e3ab
   result: pass
-  note: "4857 tests at the patch commit, 18 of them skipped by the suite, 7 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: io.vertx.core.http.Http2Test#testRequestTimeoutCanceledWhenRequestHasAnOtherError (red at the baseline and at 00003 for the same cause: macOS AirPlay Receiver listens on localhost:5000, which the test expects to refuse the connection (evidence: evidence-00003-baseline/README.txt)); io.vertx.core.http.Http2Test#testListenDomainSocketAddress (red at the baseline and at 00003 for the same cause: domain socket path under the macOS temp dir exceeds the 104-byte sun_path limit: bind fails with File name too long (evidence: evidence-00003-baseline/README.txt)); io.vertx.core.spi.metrics.MetricsTest#testThreadPoolMetricsWithExecuteBlocking (red at the untouched baseline, even at 9 CPUs: its last assertEquals(numberOfIdleThreads, workerPoolSize) races the worker threads going idle after the completed-task count; upstream repairs that race by waiting for it (eclipse-vertx/vert.x 21cfc78bc, 4.x branch), not in 4.4 and not part of any CVE fix); io.vertx.core.http.Http1xTest#testRequestTimeoutCanceledWhenRequestHasAnOtherError (red at the baseline and at 00003 for the same cause: macOS AirPlay Receiver listens on localhost:5000, which the test expects to refuse the connection (evidence: evidence-00003-baseline/README.txt)); io.vertx.core.http.Http1xTest#testListenDomainSocketAddress (red at the baseline and at 00003 for the same cause: domain socket path under the macOS temp dir exceeds the 104-byte sun_path limit: bind fails with File name too long (evidence: evidence-00003-baseline/README.txt)); io.vertx.core.datagram.DatagramTest#testBroadcast (red at the baseline and at 00003 for the same cause: the send to the limited broadcast address 255.255.255.255 routes through the VPN tunnel utun4, which holds the machine's first default route and has no broadcast, so the send fails with Can't assign requested address (evidence: evidence-00003-baseline/README.txt)); io.vertx.core.net.NetTest#testListenDomainSocketAddress (red at the baseline and at 00003 for the same cause: domain socket path under the macOS temp dir exceeds the 104-byte sun_path limit: bind fails with File name too long (evidence: evidence-00003-baseline/README.txt))."
+  note: "4860 tests at the patch commit, 18 of them skipped by the suite, 6 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: io.vertx.core.http.Http2Test#testRequestTimeoutCanceledWhenRequestHasAnOtherError (red at the baseline and at 00003 for the same cause: macOS AirPlay Receiver listens on localhost:5000, which the test expects to refuse the connection (evidence: evidence-00003-baseline/README.txt)); io.vertx.core.http.Http2Test#testListenDomainSocketAddress (red at the baseline and at 00003 for the same cause: domain socket path under the macOS temp dir exceeds the 104-byte sun_path limit: bind fails with File name too long (evidence: evidence-00003-baseline/README.txt)); io.vertx.core.spi.metrics.MetricsTest#testThreadPoolMetricsWithExecuteBlocking (red at the untouched baseline, even at 9 CPUs: its last assertEquals(numberOfIdleThreads, workerPoolSize) races the worker threads going idle after the completed-task count; upstream repairs that race by waiting for it (eclipse-vertx/vert.x 21cfc78bc, 4.x branch), not in 4.4 and not part of any CVE fix); io.vertx.core.http.Http1xTest#testRequestTimeoutCanceledWhenRequestHasAnOtherError (red at the baseline and at 00003 for the same cause: macOS AirPlay Receiver listens on localhost:5000, which the test expects to refuse the connection (evidence: evidence-00003-baseline/README.txt)); io.vertx.core.http.Http1xTest#testListenDomainSocketAddress (red at the baseline and at 00003 for the same cause: domain socket path under the macOS temp dir exceeds the 104-byte sun_path limit: bind fails with File name too long (evidence: evidence-00003-baseline/README.txt)); io.vertx.core.net.NetTest#testListenDomainSocketAddress (red at the baseline and at 00003 for the same cause: domain socket path under the macOS temp dir exceeds the 104-byte sun_path limit: bind fails with File name too long (evidence: evidence-00003-baseline/README.txt)). 1 of 171 of CVE-2026-6860's tests fail without the fix and pass with it (NetTest#testEnabledSniCacheSize)."
